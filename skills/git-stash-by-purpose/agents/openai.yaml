@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git Stash by Purpose"
+  short_description: "Classify mixed changes into safe named stashes"
+  default_prompt: "Use $git-stash-by-purpose to classify my working-tree changes and store each purpose in a separate named stash."

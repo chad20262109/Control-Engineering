@@ -1,0 +1,4 @@
+interface:
+  display_name: "AutoCAD FILEDIA, APPAUTOLOAD & SECURELOAD Guards"
+  short_description: "Guard FILEDIA, APPAUTOLOAD, and SECURELOAD"
+  default_prompt: "Use $autocad-filedia-appautoload-secureload to classify this AutoCAD workflow, enforce SECURELOAD preflight, and protect FILEDIA and APPAUTOLOAD."

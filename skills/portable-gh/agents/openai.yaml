@@ -1,0 +1,5 @@
+interface:
+  display_name: "Portable GitHub CLI"
+  short_description: "Run GitHub CLI without system installation"
+  default_prompt: "Use $portable-gh to prepare and run a portable GitHub CLI."
+

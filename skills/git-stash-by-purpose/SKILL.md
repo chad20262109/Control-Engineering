@@ -1,11 +1,11 @@
 ---
 name: git-stash-by-purpose
-description: Inspect a mixed Git working tree, infer each change's implementation intent, group related code, tests, configuration, and documentation, and save each purpose as a separate named stash. Use when users ask to classify, organize, split, park, or stash unrelated work; when a dirty tree contains multiple features or fixes; or before committing and opening focused pull requests.
+description: Inspect and group mixed Git changes by purpose. Create named stashes only when the user requests stashing or authorizes a concrete stash plan; an ordinary commit request does not authorize moving unrelated work.
 ---
 
 # Git Stash by Purpose
 
-Classify changes by the outcome they implement, explain the proposed groups, then create recoverable named stashes. Treat every group as an atomic rollback unit. Preserve all user work and never delete a Git lock automatically.
+Classify changes by the outcome they implement and explain the proposed groups. A mixed working tree alone authorizes inspection, not stashing. Create recoverable named stashes only within the user's stash authorization. Preserve all user work and never delete a Git lock automatically.
 
 ## Inspect before changing state
 
@@ -46,7 +46,7 @@ Design groups for easy reversal:
 - Record dependencies between groups and restore foundational groups before dependent groups.
 - Avoid cyclic dependencies; merge inseparable groups into one rollback unit.
 
-When intent remains ambiguous after reading the diff, present the uncertain files and ask the user before stashing them.
+When intent remains ambiguous after reading the diff, leave those files unchanged and ask only about them; continue clearly authorized groups.
 
 ## Propose the plan
 
@@ -65,7 +65,7 @@ purpose(<intent>): <concise outcome>
 
 ## Create stashes
 
-For path-level groups, invoke `scripts/stash-purpose.ps1` once per confirmed group. Create the most foundational group first; remember that the newest stash becomes `stash@{0}`.
+For path-level groups, invoke `scripts/stash-purpose.ps1` once per authorized group. Explicit permission to split by purpose covers groups whose intent is clear; do not seek another confirmation for each. Create the most foundational group first; remember that the newest stash becomes `stash@{0}`.
 
 For cross-intent files, use interactive patch mode directly:
 

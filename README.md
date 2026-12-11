@@ -10,6 +10,6 @@ Reusable Codex skills for engineering and Git workflows.
 
 ## Installation
 
-Copy either directory under `skills/` into your Codex skills directory, preserving its internal structure.
+Copy any directory under `skills/` into your Codex skills directory, preserving its internal structure.
 
 Each skill's behavior and usage instructions are documented in its `SKILL.md` file.
